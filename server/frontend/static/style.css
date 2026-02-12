@@ -1,0 +1,9 @@
+body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+nav { padding: 12px 18px; background: #111; }
+nav a { color: #fff; text-decoration: none; margin-right: 12px; }
+nav a.active { text-decoration: underline; }
+.container { padding: 18px; max-width: 1000px; margin: 0 auto; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.card { border: 1px solid #ddd; border-radius: 10px; padding: 14px; }
+.muted { color: #666; }
+img { max-width: 100%; border-radius: 10px; }
