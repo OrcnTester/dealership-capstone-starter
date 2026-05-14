@@ -1,20 +1,102 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Dealership</title>
-  <link rel="stylesheet" href="./style.css" />
+  <title>Best Cars Dealership</title>
+  <link rel="stylesheet" href="/static/style.css" />
 </head>
 <body>
   <nav>
-    <a class="active" href="./index.html">Home</a>
-    <a href="./About.html">About</a>
-    <a href="./Contact.html">Contact</a>
+    <a class="active" href="/">Home</a>
+    <a href="/static/About.html">About Us</a>
+    <a href="/static/Contact.html">Contact Us</a>
   </nav>
+
   <div class="container">
-    <h1>Dealership Home</h1>
-    <p class="muted">TODO: This is just a static placeholder page.</p>
+    <section class="hero">
+      <span class="badge">Dealership Capstone</span>
+      <h1>Best Cars Dealership</h1>
+      <p class="muted">
+        Browse dealers, filter by state, inspect dealer details, and submit customer reviews.
+      </p>
+      <p id="login-status" class="muted">Not logged in</p>
+      <a class="btn secondary" href="/?user=root">Simulate Login as root</a>
+      <a class="btn" href="/?state=Kansas">Filter Dealers by Kansas</a>
+    </section>
+
+    <section class="card">
+      <h2 id="dealer-title">All Dealers</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Dealer</th>
+            <th>City</th>
+            <th>State</th>
+            <th>Details</th>
+            <th class="review-col" style="display:none;">Review Dealer</th>
+          </tr>
+        </thead>
+        <tbody id="dealer-body"></tbody>
+      </table>
+    </section>
   </div>
+
+  <script>
+    const dealers = [
+      {
+        id: 1,
+        full_name: "Superior Auto Mall",
+        city: "Wichita",
+        state: "Kansas",
+        address: "123 Market Street, Wichita, KS"
+      },
+      {
+        id: 2,
+        full_name: "Topeka Premier Cars",
+        city: "Topeka",
+        state: "Kansas",
+        address: "45 Capital Avenue, Topeka, KS"
+      },
+      {
+        id: 3,
+        full_name: "Austin Family Motors",
+        city: "Austin",
+        state: "Texas",
+        address: "900 Congress Avenue, Austin, TX"
+      }
+    ];
+
+    const params = new URLSearchParams(window.location.search);
+    const username = params.get("user");
+    const selectedState = params.get("state");
+
+    const loginStatus = document.getElementById("login-status");
+    const reviewCols = document.querySelectorAll(".review-col");
+
+    if (username) {
+      loginStatus.innerHTML = `<strong>Logged in as:</strong> ${username}`;
+      reviewCols.forEach(col => col.style.display = "");
+    }
+
+    let visibleDealers = dealers;
+    if (selectedState) {
+      visibleDealers = dealers.filter(d => d.state.toLowerCase() === selectedState.toLowerCase());
+      document.getElementById("dealer-title").textContent = `Dealers filtered by State: ${selectedState}`;
+    }
+
+    const body = document.getElementById("dealer-body");
+    body.innerHTML = visibleDealers.map(d => `
+      <tr>
+        <td>${d.full_name}</td>
+        <td>${d.city}</td>
+        <td>${d.state}</td>
+        <td><a class="btn secondary" href="/static/dealer.html?id=${d.id}">View Details</a></td>
+        <td class="review-col" style="${username ? "" : "display:none;"}">
+          <a class="btn" href="/static/review.html?dealer=${d.id}&user=${username || ""}">Review Dealer</a>
+        </td>
+      </tr>
+    `).join("");
+  </script>
 </body>
 </html>

@@ -1,9 +1,126 @@
-body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
-nav { padding: 12px 18px; background: #111; }
-nav a { color: #fff; text-decoration: none; margin-right: 12px; }
-nav a.active { text-decoration: underline; }
-.container { padding: 18px; max-width: 1000px; margin: 0 auto; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-.card { border: 1px solid #ddd; border-radius: 10px; padding: 14px; }
-.muted { color: #666; }
-img { max-width: 100%; border-radius: 10px; }
+﻿body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f6f8;
+  color: #1f2937;
+}
+
+nav {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  background: #111827;
+  padding: 16px 28px;
+}
+
+nav a {
+  color: #d1d5db;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+nav a.active,
+nav a:hover {
+  color: #ffffff;
+  border-bottom: 2px solid #60a5fa;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 32px auto;
+  padding: 0 20px;
+}
+
+.hero {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  margin-bottom: 24px;
+}
+
+.muted {
+  color: #6b7280;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+}
+
+.card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.badge {
+  display: inline-block;
+  background: #dbeafe;
+  color: #1d4ed8;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 9px 12px;
+  background: #2563eb;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 9px;
+  font-weight: 700;
+}
+
+.btn.secondary {
+  background: #4b5563;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+th,
+td {
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+th {
+  background: #f9fafb;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  margin-top: 6px;
+  box-sizing: border-box;
+}
+
+label {
+  font-weight: 700;
+  display: block;
+  margin-bottom: 12px;
+}

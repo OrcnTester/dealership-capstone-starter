@@ -1,0 +1,25 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environment
+.venv/
+server/.venv/
+
+# Django local database
+db.sqlite3
+server/db.sqlite3
+
+# Local payload/test files
+analyze_payload.json
+login_payload.json
+
+# Local submission files
+submission_artifacts/
+
+# OS/editor
+.vscode/
+.DS_Store
+Thumbs.db
